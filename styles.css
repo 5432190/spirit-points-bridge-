@@ -206,7 +206,8 @@ h3 {
   font-size: clamp(1.3rem, 2.4vw, 1.85rem);
 }
 
-.lead {
+.lead,
+.hero-text {
   max-width: 680px;
   margin: 24px 0 0;
   color: #424242;
@@ -228,7 +229,8 @@ h3 {
   max-width: 760px;
 }
 
-.trust-pill {
+.trust-pill,
+.trust-row span {
   display: flex;
   gap: 10px;
   align-items: flex-start;
@@ -238,6 +240,20 @@ h3 {
   background: rgba(255, 255, 255, 0.62);
   font-size: 0.94rem;
   font-weight: 750;
+}
+
+.trust-row span::before {
+  content: "✓";
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 900;
 }
 
 .check {
@@ -273,13 +289,27 @@ h3 {
   z-index: -1;
 }
 
-.card-top {
+.card-top,
+.card-topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
+  color: #464646;
+  font-size: 0.82rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 0 0 6px rgba(62, 143, 96, 0.14);
 }
 
 .small-label {
@@ -309,9 +339,32 @@ h3 {
   font-weight: 850;
 }
 
-.route-map {
+.route-map,
+.route-card {
   position: relative;
   padding: 28px 0 18px;
+}
+
+.route-card {
+  display: grid;
+  gap: 14px;
+}
+
+.route-card > div {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .map-line {
@@ -397,7 +450,10 @@ h3 {
   font-size: 1.05rem;
 }
 
-.grid {
+.grid,
+.model-grid,
+.steps,
+.pricing-grid {
   display: grid;
   gap: 18px;
 }
@@ -406,15 +462,69 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.three-col {
+.three-col,
+.model-grid,
+.steps,
+.pricing-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.panel {
+.panel,
+.itinerary,
+.model-grid article,
+.steps article,
+.price-card,
+.form-panel {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--panel);
   box-shadow: 0 12px 44px rgba(20, 20, 20, 0.06);
+}
+
+.logo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.logo-strip span {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  color: #464646;
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.split,
+.request {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(340px, 1.15fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.split > div:first-child,
+.request-copy {
+  position: sticky;
+  top: 108px;
+}
+
+.model,
+.how,
+.pricing {
+  padding-top: 70px;
+}
+
+.model-grid article,
+.steps article,
+.price-card,
+.form-panel {
+  padding: 26px;
 }
 
 .itinerary {
@@ -433,7 +543,8 @@ h3 {
   border-bottom: 0;
 }
 
-.step-num {
+.step-num,
+.itinerary-step > span {
   width: 34px;
   height: 34px;
   display: grid;
@@ -541,18 +652,21 @@ h3 {
   background: rgba(255, 255, 255, 0.9);
 }
 
-.route-form {
+.route-form,
+#route-form {
   display: grid;
   gap: 18px;
 }
 
-.field-grid {
+.field-grid,
+.form-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.field {
+.field,
+.form-grid label {
   display: grid;
   gap: 7px;
 }
@@ -588,15 +702,15 @@ select:focus {
 }
 
 .result-card {
-  display: none;
+  display: block;
   margin-top: 18px;
   padding: 22px;
   border-color: rgba(62, 143, 96, 0.28);
   background: #f6fff9;
 }
 
-.result-card.visible {
-  display: block;
+.result-card[hidden] {
+  display: none;
 }
 
 .result-grid {
@@ -644,27 +758,31 @@ select:focus {
   letter-spacing: -0.06em;
 }
 
-.pricing-card.featured {
+.pricing-card.featured,
+.price-card.featured {
   position: relative;
   border-color: rgba(255, 122, 26, 0.42);
   background: linear-gradient(180deg, #fff 0%, #fff7df 100%);
   box-shadow: 0 22px 70px rgba(255, 122, 26, 0.16);
 }
 
-.pricing-card ul {
+.pricing-card ul,
+.price-card ul {
   margin: 22px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.pricing-card li {
+.pricing-card li,
+.price-card li {
   display: flex;
   gap: 10px;
   padding: 8px 0;
   color: #4f4f4f;
 }
 
-.pricing-card li::before {
+.pricing-card li::before,
+.price-card li::before {
   content: "✓";
   color: var(--green);
   font-weight: 950;
@@ -721,6 +839,8 @@ select:focus {
   }
 
   .hero,
+  .split,
+  .request,
   .form-section,
   .two-col {
     grid-template-columns: 1fr;
@@ -734,7 +854,15 @@ select:focus {
     position: static;
   }
 
-  .three-col {
+  .split > div:first-child,
+  .request-copy {
+    position: static;
+  }
+
+  .three-col,
+  .model-grid,
+  .steps,
+  .pricing-grid {
     grid-template-columns: 1fr;
   }
 
@@ -765,6 +893,7 @@ select:focus {
 
   .trust-row,
   .field-grid,
+  .form-grid,
   .result-grid {
     grid-template-columns: 1fr;
   }
@@ -775,6 +904,8 @@ select:focus {
   .business-card,
   .work-card,
   .pricing-card,
+  .price-card,
+  .form-panel,
   .form-copy {
     padding: 22px;
   }

@@ -149,5 +149,6 @@ form.addEventListener("submit", (event) => {
   quoteLink.href = buildMailto(data, tier, perTraveler.toLocaleString(), pattern);
 
   result.hidden = false;
+  result.classList.add("visible");
   result.scrollIntoView({ behavior: "smooth", block: "nearest" });
 });
